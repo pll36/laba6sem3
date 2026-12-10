@@ -1,6 +1,4 @@
-// Лабораторная работа №6
-// База данных автомойки (PostgreSQL + C++ / libpq)
-// Тексты SQL-запросов находятся в файле queries.h
+
 
 #include <iostream>
 #include <string>
@@ -10,15 +8,14 @@
 
 using namespace std;
 
-// Параметры подключения к БД (поменять под себя)
 const char* CONN_INFO = "host=localhost port=5432 dbname=carwash user=postgres password=postgres";
 
 PGconn* conn;  // соединение с базой
 
 
-// ---------- Вспомогательные функции ----------
 
-// Ввод строки с клавиатуры
+
+
 string read_line(string text) {
     string s;
     cout << text;
@@ -26,7 +23,7 @@ string read_line(string text) {
     return s;
 }
 
-// Вывод результата SELECT-запроса в виде таблицы
+
 void print_result(PGresult* res) {
     int rows = PQntuples(res);
     int cols = PQnfields(res);
@@ -36,7 +33,7 @@ void print_result(PGresult* res) {
         return;
     }
 
-    // заголовки столбцов
+    
     for (int j = 0; j < cols; j++) {
         cout << PQfname(res, j);
         if (j < cols - 1) cout << " | ";
@@ -92,9 +89,9 @@ void run_change(string sql, int count, const char* values[]) {
 }
 
 
-// ---------- Выполнение запросов (тексты запросов в queries.h) ----------
 
-// Запросы без ввода данных: 1, 2, 3, 5, 7, 8, 9, 10
+
+
 void show_orders()          { run_select(QUERY1); }
 void show_clients_no_cars() { run_select(QUERY2); }
 void show_service_revenue() { run_select(QUERY3); }
@@ -122,7 +119,7 @@ void show_orders_by_period() {
 }
 
 // 11. Поиск по номеру - УЯЗВИМАЯ версия
-// Введенная строка вставляется в запрос напрямую, поэтому возможна SQL-инъекция
+
 void search_car_unsafe() {
     cout << "Пример инъекции: ' OR '1'='1" << endl;
     string plate = read_line("Введите госномер: ");
@@ -134,7 +131,7 @@ void search_car_unsafe() {
 }
 
 // 12. Поиск по номеру - ЗАЩИЩЕННАЯ версия
-// Используется параметризованный запрос
+
 void search_car_safe() {
     cout << "Пример инъекции: ' OR '1'='1" << endl;
     string plate = read_line("Введите госномер: ");
@@ -144,7 +141,7 @@ void search_car_safe() {
 }
 
 
-// ---------- Добавление, изменение, удаление ----------
+
 
 // Добавить нового клиента (INSERT)
 void add_client() {
@@ -175,7 +172,7 @@ void delete_order() {
 }
 
 
-// ---------- Меню ----------
+
 
 void show_menu() {
     cout << endl;
@@ -237,6 +234,6 @@ int main() {
         }
     }
 
-    PQfinish(conn);  // закрываем соединение
+    PQfinish(conn);  
     return 0;
 }
