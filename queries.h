@@ -1,6 +1,3 @@
-// Файл с SQL-запросами к базе данных автомойки
-// Подключается в main.cpp командой #include "queries.h"
-// $1, $2 - параметры, значения для них вводятся в программе
 
 #ifndef QUERIES_H
 #define QUERIES_H
@@ -35,7 +32,6 @@ const std::string QUERY3 =
     "ORDER BY revenue DESC";
 
 // 4. Сотрудники, выручка которых больше введенной суммы (HAVING)
-// $1 - минимальная выручка
 const std::string QUERY4 =
     "SELECT e.full_name, COUNT(o.id) AS orders_count, SUM(o.total_price) AS revenue "
     "FROM employees e "
@@ -54,7 +50,7 @@ const std::string QUERY5 =
     "ORDER BY avg_price DESC";
 
 // 6. Заказы за выбранный период (WHERE + BETWEEN)
-// $1 - дата начала, $2 - дата конца
+
 const std::string QUERY6 =
     "SELECT o.id, o.order_date, c.plate, s.name AS service, o.total_price "
     "FROM orders o "
@@ -101,7 +97,7 @@ const std::string QUERY10 =
     "ORDER BY orders_count DESC";
 
 // 11. Поиск автомобиля по госномеру - УЯЗВИМАЯ версия (SQL-инъекция)
-// Это только начало запроса, в программе к нему приклеивается строка от пользователя
+
 const std::string QUERY11_BEGIN =
     "SELECT c.plate, c.brand, c.model, cl.full_name "
     "FROM cars c "
@@ -127,7 +123,7 @@ const std::string QUERY14 =
 const std::string QUERY15 =
     "DELETE FROM orders WHERE id = $1::int";
 
-// Список услуг (нужен для выбора id перед изменением цены)
+
 const std::string QUERY_SERVICES =
     "SELECT id, name, price FROM services ORDER BY id";
 
